@@ -154,7 +154,7 @@ function renderHeat(){
 // gap dumbbell: original vs worst(position,task)
 (function(){
   const rows=DATA.models.map(m=>{const o=DATA.overall[m];
-    return {m:m,ori:o[0],worst:Math.min(o[2],o[4])};});
+    return {m:m,ori:o[0],worst:Math.min(o[2],o[4])};}).sort((a,b)=>b.ori-a.ori);
   const W=760,H=200,padL=90,padR=70,padT=18,padB=32;
   const x=v=>padL+v/100*(W-padL-padR);
   const rowH=(H-padT-padB)/rows.length;
@@ -166,7 +166,7 @@ function renderHeat(){
     s+=`<circle cx="${x(r.ori)}" cy="${cy}" r="6" fill="${css('--teal')}"/>`;
     s+=`<circle cx="${x(r.worst)}" cy="${cy}" r="6" fill="${css('--red')}"/>`;
     s+=`<text x="${x(r.ori)+10}" y="${cy+4}" class="gx" style="fill:${css('--teal')}">${r.ori.toFixed(1)}</text>`;
-    s+=`<text x="${x(r.worst)-10}" y="${cy+4}" text-anchor="end" class="gx" style="fill:${css('--red')}">${r.worst.toFixed(1)}</text>`;});
+    s+=`<text x="${x(r.worst)+12}" y="${cy+4}" class="gx" style="fill:${css('--red')}">${r.worst.toFixed(1)}</text>`;});
   s+=`<circle cx="${padL+4}" cy="11" r="5" fill="${css('--teal')}"/><text x="${padL+14}" y="15" class="gx" style="fill:${css('--teal')}">Original</text>`;
   s+=`<circle cx="${padL+120}" cy="11" r="5" fill="${css('--red')}"/><text x="${padL+130}" y="15" class="gx" style="fill:${css('--red')}">worst (Position / Task)</text>`;
   document.getElementById('gap').innerHTML=s;
