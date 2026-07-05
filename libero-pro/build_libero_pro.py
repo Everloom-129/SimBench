@@ -92,7 +92,10 @@ HTML=r'''<meta charset="utf-8">
   .gx{font-family:'Space Mono',monospace;font-size:10px;fill:var(--dim)}
   footer{margin-top:36px;border-top:1.5px solid var(--line);padding-top:16px;font-family:'Space Mono',monospace;font-size:10.5px;color:var(--dim);line-height:1.7}
   footer a{color:var(--blue)} footer code{color:var(--magenta)}
+  .langtoggle{position:fixed;top:14px;right:14px;z-index:9999;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e9edf4;background:rgba(20,26,36,.82);border:1.5px solid #46c4c0;border-radius:9px;padding:7px 13px;text-decoration:none;backdrop-filter:blur(6px);transition:background .15s,color .15s,transform .15s}
+  .langtoggle:hover{background:#46c4c0;color:#0a0c10;transform:translateY(-1px)}
 </style>
+<a class="langtoggle" href="libero_pro_dashboard_cn.html" title="切换到中文版">中文</a>
 <div class="shell">
   <header class="top">
     <div class="stamp">90%+ &rarr; 0.0%</div>
@@ -189,7 +192,7 @@ function renderHeat(){
 // gap dumbbell: original vs worst(position,task)
 (function(){
   const rows=DATA.models.map(m=>{const o=DATA.overall[m];
-    return {m:m,ori:o[0],worst:Math.min(o[2],o[4])};});
+    return {m:m,ori:o[0],worst:Math.min(o[2],o[4])};}).sort((a,b)=>b.ori-a.ori);
   const W=760,H=200,padL=90,padR=70,padT=18,padB=32;
   const x=v=>padL+v/100*(W-padL-padR);
   const rowH=(H-padT-padB)/rows.length;
@@ -201,7 +204,7 @@ function renderHeat(){
     s+=`<circle cx="${x(r.ori)}" cy="${cy}" r="6" fill="${css('--teal')}"/>`;
     s+=`<circle cx="${x(r.worst)}" cy="${cy}" r="6" fill="${css('--red')}"/>`;
     s+=`<text x="${x(r.ori)+10}" y="${cy+4}" class="gx" style="fill:${css('--teal')}">${r.ori.toFixed(1)}</text>`;
-    s+=`<text x="${x(r.worst)-10}" y="${cy+4}" text-anchor="end" class="gx" style="fill:${css('--red')}">${r.worst.toFixed(1)}</text>`;});
+    s+=`<text x="${x(r.worst)+12}" y="${cy+4}" class="gx" style="fill:${css('--red')}">${r.worst.toFixed(1)}</text>`;});
   s+=`<circle cx="${padL+4}" cy="11" r="5" fill="${css('--teal')}"/><text x="${padL+14}" y="15" class="gx" style="fill:${css('--teal')}">Original</text>`;
   s+=`<circle cx="${padL+120}" cy="11" r="5" fill="${css('--red')}"/><text x="${padL+130}" y="15" class="gx" style="fill:${css('--red')}">worst (Position / Task)</text>`;
   document.getElementById('gap').innerHTML=s;
